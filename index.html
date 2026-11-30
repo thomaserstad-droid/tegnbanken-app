@@ -1,5 +1,5 @@
 <!doctype html><html lang="no"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tegnbanken</title><link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tegnbanken">
@@ -13,6 +13,27 @@
   if(t!=='turkis')document.documentElement.classList.add('theme-'+t);
   var c=(t==='turkis'&&matchMedia('(prefers-color-scheme:dark)').matches)?'#06213F':C[t];
   document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c});
+})();
+</script>
+<script>
+(function(){
+  var opt={passive:false,capture:true};
+  function stop(e){e.preventDefault()}
+  ;['gesturestart','gesturechange','gestureend'].forEach(function(ev){
+    document.addEventListener(ev,stop,opt);
+  });
+  document.addEventListener('touchmove',function(e){
+    if(e.touches&&e.touches.length>1)e.preventDefault();
+  },opt);
+  var last=0;
+  document.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(now-last<=300){
+      var el=e.target, tag=el&&el.tagName;
+      if(tag!=='INPUT'&&tag!=='TEXTAREA'&&!(el&&el.isContentEditable))e.preventDefault();
+    }
+    last=now;
+  },opt);
 })();
 </script>
 <link rel="preload" href="fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
@@ -186,6 +207,9 @@ html.theme-stein body,body.theme-stein{
   background-attachment:fixed
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation}
+button,a,[role=button]{touch-action:manipulation}
+input,textarea,select{font-size:16px}
 html{background:var(--html-bg)}
 body{margin:0;min-height:100vh;font-family:Nunito,ui-rounded,system-ui,sans-serif;color:var(--fg);background:var(--bg) no-repeat;background-attachment:fixed;background-color:var(--html-bg)}
 header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--header-bg)}
